@@ -1,0 +1,24 @@
+Algorithm 1 Model Predictive Control for Microgrid EMS
+Require: Current states SOC(t), H2(t), EVSOC(t), forecasts ˆ PPV , ˆ PW, ˆ Pload, ˆ Cbuy, ˆ Csell
+over horizon H
+Ensure: Implemented power setpoints Pimp
+grid(t), Pexp
+grid(t), Pch
+batt(t), Pdis
+batt(t), Pel(t), Pfc(t),
+Pch
+EV (t), Pdis
+EV (t)
+1: for t = 1 to N − 1 do
+2: Construct cost vector c using Equation (21)
+3: Construct equality constraints Aeq, beq from power balance
+4: Construct inequality constraints Aineq, bineq from SOC limits
+5: Set variable bounds lb, ub from component limits
+6: x∗ ← linprog(c,Aineq, bineq,Aeq, beq, lb, ub)
+7: if x∗ is feasible then
+8: Implement first control actions from x∗
+9: else
+10: Implement fallback: Pimp
+grid (t) = max(0, Pload(t) − PPV (t) − PW(t))
+11: end if
+12: Update
